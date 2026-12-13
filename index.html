@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahalakshmi E | CSE Student | Python Programmer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#030014;color:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(3,0,20,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:22px}.logo span{background:linear-gradient(90deg,#8b5cf6,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:22px;font-size:14px;font-weight:600}.nav-links a:hover{color:#22d3ee}
+.btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);padding:11px 22px;border-radius:999px;font-weight:700;font-size:14px;border:none;cursor:pointer;color:#fff;display:inline-block}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.3)}
+section{padding:90px 5%;max-width:1200px;margin:auto}
+.hero{min-height:100vh;display:flex;align-items:center;gap:40px;padding-top:120px}
+.hero-left{flex:1.2}.badge{display:inline-block;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.hero h1{font-family:'Space Grotesk';font-size:clamp(42px,7vw,72px);line-height:.95;margin:18px 0}
+.hero h1 span{background:linear-gradient(90deg,#a78bfa,#22d3ee,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#cbd5e1;font-size:17px;max-width:600px;margin-bottom:22px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:16px 20px;border-radius:16px;min-width:130px}.stat b{font-size:24px;color:#22d3ee}.stat p{font-size:12px;color:#94a3b8;margin:0}
+.profile-card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:28px;text-align:center}
+.avatar{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4,#ec4899);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;margin:0 auto 14px;border:4px solid #fff}
+h2{font-family:'Space Grotesk';font-size:34px;margin-bottom:8px}.subtitle{color:#94a3b8;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#8b5cf6}
+.card .icon{font-size:30px}.card h3{margin:8px 0}.card p{color:#cbd5e1;font-size:14px}
+.bar{height:8px;background:#1e293b;border-radius:999px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.cert-img{width:100%;height:210px;object-fit:cover;border-radius:14px;margin-bottom:12px;border:1px solid rgba(255,255,255,.2);cursor:pointer;background:#1e293b}
+.tag{display:inline-block;background:rgba(34,211,238,.15);color:#67e8f9;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;margin:2px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;margin-bottom:10px;outline:none}
+footer{text-align:center;padding:30px;color:#64748b;border-top:1px solid rgba(255,255,255,.08)}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;align-items:center;justify-content:center;padding:16px;flex-direction:column}
+#lightbox img{max-width:95%;max-height:82vh;border-radius:12px;border:2px solid #fff}
+#lightbox span{position:absolute;top:16px;right:24px;font-size:36px;cursor:pointer;background:#fff;color:#000;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#lightbox p{margin-top:12px;color:#fff;font-weight:700}
+.toast{position:fixed;bottom:20px;right:20px;background:#059669;padding:14px 20px;border-radius:12px;display:none;z-index:300;font-weight:700}
+#adminPanel{display:none;background:#0f172a;border:1px solid #8b5cf6;border-radius:20px;padding:22px;margin-top:18px}
+@media(max-width:768px){.hero{flex-direction:column;text-align:center}.nav-links{display:none}#contactGrid{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<nav><div class="logo">MAHALAKSHMI <span>E.</span></div><div class="nav-links"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me ↗</button></nav>
+
+<section class="hero" id="home">
+<div class="hero-left"><span class="badge">● AVAILABLE FOR INTERNSHIPS & HACKATHONS</span><h1>MAHALAKSHMI<br><span>E</span></h1><p style="font-weight:700;font-size:20px;color:#fff">CSE Student | Python Programmer | Aspiring CSE Developer</p><p>I am a Computer Science student passionate about AI, Machine Learning and Python Programming. I love learning, building projects and communicating ideas clearly.</p><div class="hero-btns"><a class="btn" href="#projects">Explore My Work ↓</a><a class="btn btn-outline" href="#certificates">View Certificates 🏆</a><a class="btn btn-outline" href="#contact">Contact Me →</a></div><div class="stats"><div class="stat"><b>6+</b><p>Certifications</p></div><div class="stat"><b>7+</b><p>Core Skills</p></div><div class="stat"><b>3+</b><p>Projects</p></div></div></div>
+<div style="flex:.8"><div class="profile-card"><div class="avatar">M</div><h3>Mahalakshmi E</h3><p style="color:#a78bfa;font-weight:700">CSE • AI / ML Learner</p><p style="font-size:14px;color:#cbd5e1;margin-top:10px">Python • AI • ML • Communication<br>Creativity • Problem Solving</p><div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" style="padding:8px 16px;font-size:13px" href="https://www.linkedin.com/in/mahalakshmi-elumalai-bb0ab9438" target="_blank">LinkedIn</a><a class="btn btn-outline" style="padding:8px 16px;font-size:13px" href="mailto:mahalakshmielumalai620@gmail.com">Email</a></div><p style="font-size:12px;color:#94a3b8;margin-top:12px">📍 India • 📞 6383859607</p></div></div>
+</section>
+
+<section id="about"><h2>About Me 👋</h2><p class="subtitle">A curious learner who loves AI, code and communication.</p><div class="card"><p>Hello! I'm <b>Mahalakshmi E</b>, a CSE student interested in Artificial Intelligence, Machine Learning, Python Programming, Communication and Continuous Learning.</p><br><p>I enjoy understanding how AI works, building small projects, presenting ideas confidently and learning new technologies every day. My goal is to become a skilled CSE Developer who can solve real-world problems with AI.</p></div></section>
+
+<section id="skills"><h2>My Skills ⚡</h2><p class="subtitle">What I bring to every team and project.</p><div class="grid">
+<div class="card"><div class="icon">🐍</div><h3>Python Programming</h3><p>Core Python, logic building and problem solving.</p><div class="bar"><i style="width:90%"></i></div></div>
+<div class="card"><div class="icon">🤖</div><h3>Artificial Intelligence</h3><p>Foundations of AI, Applied ML & AI - CII Certified.</p><div class="bar"><i style="width:82%"></i></div></div>
+<div class="card"><div class="icon">🧠</div><h3>Machine Learning</h3><p>Supervised learning basics and ML workflows.</p><div class="bar"><i style="width:78%"></i></div></div>
+<div class="card"><div class="icon">💬</div><h3>Communication Skills</h3><p>Clear English - UNICEF / YuWaah Certified.</p><div class="bar"><i style="width:92%"></i></div></div>
+<div class="card"><div class="icon">🎤</div><h3>Self-Presentation</h3><p>Confident presenting - Wadhwani Foundation Advanced.</p><div class="bar"><i style="width:90%"></i></div></div>
+<div class="card"><div class="icon">🧩</div><h3>Problem Solving</h3><p>Breaking big problems into simple logical steps.</p><div class="bar"><i style="width:85%"></i></div></div>
+<div class="card"><div class="icon">💡</div><h3>Creativity & Innovation</h3><p>Game On: Imagine the Impossible - Google.</p><div class="bar"><i style="width:88%"></i></div></div>
+</div></section>
+
+<section id="certificates"><h2>Certificates & Achievements 🏆</h2><p class="subtitle">Click any certificate image to view full size.</p>
+<div class="grid">
+<div class="card"><img class="cert-img" src="cert1.jpg" data-title="Game On: Imagine the Impossible - Google" onclick="openLightbox(this)"><h3>Game On: Imagine the Impossible</h3><p><b>Google</b> • Student Ambassador Program 2026</p><span class="tag">Google</span><br><br><button class="btn" onclick="openLightbox(document.querySelectorAll('.cert-img')[0])">View Certificate →</button></div>
+<div class="card"><img class="cert-img" src="cert2.jpg" data-title="Python Programming - 360DigiTMG" onclick="openLightbox(this)"><h3>Python Programming</h3><p><b>360DigiTMG</b></p><span class="tag">Python</span><br><br><button class="btn" onclick="openLightbox(document.querySelectorAll('.cert-img')[1])">View Certificate →</button></div>
+<div class="card"><img class="cert-img" src="cert3.jpg" data-title="Communication Skills - UNICEF / YuWaah" onclick="openLightbox(this)"><h3>Communication Skills</h3><p><b>Passport to Earning - UNICEF / YuWaah</b></p><span class="tag">UNICEF</span><br><br><button class="btn" onclick="openLightbox(document.querySelectorAll('.cert-img')[2])">View Certificate →</button></div>
+<div class="card"><img class="cert-img" src="cert4.jpg" data-title="Campus Ambassador - GlowLogics" onclick="openLightbox(this)"><h3>Campus Ambassador</h3><p><b>GlowLogics</b></p><span class="tag">Leadership</span><br><br><button class="btn" onclick="openLightbox(document.querySelectorAll('.cert-img')[3])">View Certificate →</button></div>
+<div class="card"><img class="cert-img" src="cert5.jpg" data-title="Applied ML & AI - CII" onclick="openLightbox(this)"><h3>Foundational Course on Applied ML & AI</h3><p><b>Confederation of Indian Industry (CII)</b></p><span class="tag">AI • ML</span><br><br><button class="btn" onclick="openLightbox(document.querySelectorAll('.cert-img')[4])">View Certificate →</button></div>
+<div class="card"><img class="cert-img" src="cert6.jpg" data-title="Self-Presentation Advanced - Wadhwani Foundation" onclick="openLightbox(this)"><h3>Self-Presentation - Advanced</h3><p><b>Wadhwani Foundation</b></p><span class="tag">Presentation</span><br><br><button class="btn" onclick="openLightbox(document.querySelectorAll('.cert-img')[5])">View Certificate →</button></div>
+</div>
+<p style="font-size:13px;color:#fbbf24;margin-top:14px">⚠️ If you see a purple placeholder image, it means that cert image is not uploaded yet in GitHub. Upload cert1.jpg to cert6.jpg in same folder to show real certificate.</p>
+</section>
+
+<section id="projects"><h2>Projects 💻</h2><p class="subtitle">Built with learning, creativity and real problem-solving.</p>
+<div class="grid" id="projectGrid">
+<div class="card"><div class="icon">🤖</div><h3>AI Learning Assistant</h3><p>Python-based assistant to help students learn AI/ML concepts.</p><span class="tag">Python</span><span class="tag">AI</span><br><br><a class="btn btn-outline" href="https://github.com/" target="_blank">GitHub ↗</a></div>
+<div class="card"><div class="icon">📊</div><h3>Python Mini Projects</h3><p>Calculator, quiz app, data handling and logic practice.</p><span class="tag">Python</span><br><br><a class="btn btn-outline" href="https://github.com/" target="_blank">GitHub ↗</a></div>
+<div class="card"><div class="icon">🌐</div><h3>Personal Portfolio Website</h3><p>This premium portfolio - Responsive, modern UI, certificates gallery.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><br><br><a class="btn btn-outline" href="https://github.com/" target="_blank">GitHub ↗</a></div>
+</div>
+<button class="btn" style="margin-top:18px" onclick="toggleAdmin()">+ Admin: Add Project</button>
+<div id="adminPanel"><h3>🔐 Admin Login</h3><p style="font-size:13px;color:#94a3b8">Demo: admin / admin123</p><input id="adminUser" placeholder="Username"><input id="adminPass" type="password" placeholder="Password"><button class="btn" onclick="adminLogin()">Login</button><div id="adminForm" style="display:none;margin-top:14px"><input id="pTitle" placeholder="Project Title"><input id="pDesc" placeholder="Project Description"><input id="pTech" placeholder="Technologies"><button class="btn" onclick="addProject()">+ Add Project</button></div></div>
+</section>
+
+<section id="education"><h2>Education 🎓</h2><div class="card"><h3>B.Tech / B.E. - Computer Science and Engineering (CSE)</h3><p><b>College:</b> <span contenteditable="true" style="background:#1e293b;padding:2px 8px;border-radius:6px">Your College Name - Click to Edit</span></p><p><b>Specialization:</b> Artificial Intelligence and Machine Learning (AIML) / CSE</p><p><b>Year:</b> <span contenteditable="true" style="background:#1e293b;padding:2px 8px;border-radius:6px">Click to Edit Year</span></p><p><b>Status:</b> Currently Pursuing</p></div></section>
+
+<section id="achievements"><h2>Achievements ✨</h2><div class="grid"><div class="card">🏅 <b>Google Student Ambassador</b><p>Game On: Imagine the Impossible - 2026</p></div><div class="card">🐍 <b>Python Programming</b><p>360DigiTMG</p></div><div class="card">🌟 <b>Campus Ambassador</b><p>GlowLogics</p></div><div class="card">🤖 <b>CII Certified</b><p>Applied ML & AI</p></div><div class="card">💬 <b>UNICEF Certified</b><p>Communication Skills</p></div><div class="card">🎤 <b>Wadhwani Certified</b><p>Self-Presentation Advanced</p></div></div></section>
+
+<section id="contact"><h2>Let's Connect 🤝</h2><p class="subtitle">Open for Internships, Hackathons & Collaborations.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" id="contactGrid">
+<div class="card"><h3>Contact Info</h3><p>📧 mahalakshmielumalai620@gmail.com</p><br><p>🔗 <a href="https://www.linkedin.com/in/mahalakshmi-elumalai-bb0ab9438" target="_blank" style="color:#67e8f9">LinkedIn Profile ↗</a></p><br><p>📞 6383859607</p><br><p>📍 India</p></div>
+<div class="card"><h3>Send Message 💌</h3><form id="contactForm"><input id="cName" placeholder="Your Name" required><input id="cEmail" type="email" placeholder="Your Email" required><textarea id="cMsg" rows="4" placeholder="Your Message..." required></textarea><button class="btn" type="submit" style="width:100%">Send Message →</button></form><div id="savedMsgs" style="margin-top:12px"></div></div>
+</div></section>
+
+<footer>© 2026 Mahalakshmi E • CSE Student • Built with Passion • <a href="#home">Back to Top ↑</a></footer>
+
+<div id="lightbox" onclick="closeLightbox()"><span onclick="closeLightbox()">×</span><img id="lightImg" src=""><p id="lightTitle"></p><p style="font-size:13px;color:#94a3b8">Click anywhere to close</p></div>
+<div class="toast" id="toast">✅ Message Sent Successfully!</div>
+
+<script>
+// FIXED: Auto fallback for missing certificate images
+const placeholders = {
+ 'cert1.jpg':'https://via.placeholder.com/800x560/7c3aed/ffffff?text=Game+On+-+Google+Certificate',
+ 'cert2.jpg':'https://via.placeholder.com/800x560/06b6d4/ffffff?text=Python+Programming+-+360DigiTMG',
+ 'cert3.jpg':'https://via.placeholder.com/800x560/ec4899/ffffff?text=Communication+Skills+-+UNICEF',
+ 'cert4.jpg':'https://via.placeholder.com/800x560/f59e0b/ffffff?text=Campus+Ambassador+-+GlowLogics',
+ 'cert5.jpg':'https://via.placeholder.com/800x560/10b981/ffffff?text=Applied+ML+%26+AI+-+CII',
+ 'cert6.jpg':'https://via.placeholder.com/800x560/8b5cf6/ffffff?text=Self-Presentation+-+Wadhwani'
+};
+document.querySelectorAll('.cert-img').forEach(img=>{
+  img.onerror = function(){ this.src = placeholders[this.getAttribute('src')] || placeholders['cert1.jpg']; this.onerror=null; };
+});
+// FIXED LIGHTBOX - Uses actual displayed image, not missing file
+function openLightbox(imgEl){
+  let src = imgEl.currentSrc || imgEl.src;
+  let title = imgEl.getAttribute('data-title') || 'Certificate';
+  document.getElementById('lightImg').src = src;
+  document.getElementById('lightTitle').innerText = title;
+  document.getElementById('lightbox').style.display='flex';
+}
+function closeLightbox(){ document.getElementById('lightbox').style.display='none'; }
+// Contact
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  let data={name:document.getElementById('cName').value,email:document.getElementById('cEmail').value,message:document.getElementById('cMsg').value};
+  let msgs=JSON.parse(localStorage.getItem('maha_msgs')||'[]'); msgs.push(data); localStorage.setItem('maha_msgs',JSON.stringify(msgs));
+  let t=document.getElementById('toast'); t.style.display='block'; setTimeout(()=>t.style.display='none',3000); this.reset(); showMsgs();
+});
+function showMsgs(){let msgs=JSON.parse(localStorage.getItem('maha_msgs')||'[]'); document.getElementById('savedMsgs').innerHTML = msgs.length? '<b>Saved Messages ('+msgs.length+'):</b><br>'+msgs.slice(-3).map(m=>`• ${m.name} - ${m.message.substring(0,40)}...`).join('<br>') : '';}
+showMsgs();
+function toggleAdmin(){let p=document.getElementById('adminPanel'); p.style.display=p.style.display==='none'?'block':'none';}
+function adminLogin(){if(document.getElementById('adminUser').value==='admin'&&document.getElementById('adminPass').value==='admin123'){document.getElementById('adminForm').style.display='block';alert('Welcome Admin!');}else{alert('Wrong login. Demo: admin / admin123');}}
+function addProject(){let t=document.getElementById('pTitle').value,d=document.getElementById('pDesc').value,tech=document.getElementById('pTech').value; if(!t||!d){alert('Enter Title + Description');return;} let div=document.createElement('div'); div.className='card'; div.innerHTML=`<div class="icon">🚀</div><h3>${t}</h3><p>${d}</p><span class="tag">${tech}</span><br><br><button class="btn btn-outline" onclick="this.parentElement.remove()">Delete 🗑️</button>`; document.getElementById('projectGrid').appendChild(div); alert('Project Added!');}
+if(window.innerWidth<768){document.getElementById('contactGrid').style.gridTemplateColumns='1fr';}
+</script>
+</body>
+</html>
